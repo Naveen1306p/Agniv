@@ -576,6 +576,15 @@
     closeThemeMenu();
     themeToggle.focus();
   }));
+  themeMenu.addEventListener("keydown", (event) => {
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const currentIndex = themeOptions.indexOf(document.activeElement);
+    const nextIndex = event.key === "Home" ? 0
+      : event.key === "End" ? themeOptions.length - 1
+      : (currentIndex + (event.key === "ArrowDown" ? 1 : -1) + themeOptions.length) % themeOptions.length;
+    themeOptions[nextIndex].focus();
+  });
   document.addEventListener("click", (event) => {
     if (!event.target.closest(".theme-control")) closeThemeMenu();
   });
