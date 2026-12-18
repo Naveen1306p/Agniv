@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d12">
+  <title>AXIOM 4D | Scientific Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Axiom home">
+      <span class="brand-mark">A</span>
+      <span>AXIOM<span class="brand-light"> / LABS</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="live-status"><i></i> SYSTEM ONLINE</span>
+      <button class="icon-button" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> PRECISION IN EVERY DIMENSION</div>
+      <h1>Think beyond<br><span>the ordinary.</span></h1>
+      <p>A professional instrument for the curious mind. Explore complex mathematics in a beautifully precise workspace.</p>
+      <div class="intro-meta">
+        <span><b>01</b> CALCULATOR</span>
+        <span><b>02</b> 4D ENGINE</span>
+        <span><b>03</b> YOUR UNIVERSE</span>
+      </div>
+      <div class="orbit-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <span class="orbit-core"></span><span class="orbit-node node-a"></span><span class="orbit-node node-b"></span>
+        <span class="orbit-label">R⁴</span>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Calculator workspace">
+      <div class="device">
+        <div class="device-top">
+          <div class="device-brand"><span class="device-emblem">◈</span> AXIOM <small>SCIENTIFIC / 4D</small></div>
+          <span class="device-version">MK–IV <i></i></span>
+        </div>
+        <div class="display-shell">
+          <div class="display">
+            <div class="display-status">
+              <span class="mode-group"><span id="shiftIndicator" class="indicator">SHIFT</span><span id="alphaIndicator" class="indicator">ALPHA</span></span>
+              <span id="angleMode" class="mode-select" role="button" tabindex="0" title="Cycle angle mode">DEG <b>⌄</b></span>
+              <span id="memoryIndicator" class="memory-indicator">M<span></span></span>
+            </div>
+            <div id="previousLine" class="previous-line">READY · AXIOM ENGINE 4.0</div>
+            <div id="expression" class="expression" aria-label="Current expression"></div>
+            <div class="result-row"><span class="result-equals">=</span><output id="result" class="result" aria-live="polite">0</output></div>
+            <div class="display-bottom"><span id="displayMessage">READY TO COMPUTE</span><button id="copyResult" class="copy-button" title="Copy result" aria-label="Copy result">▢</button></div>
+          </div>
+        </div>
+        <div class="keypad">
+          <div class="key-row utility-row">
+            <button class="key key-utility" data-action="shift" aria-pressed="false">SHIFT</button>
+            <button class="key key-utility" data-action="alpha" aria-pressed="false">ALPHA</button>
+            <button class="key key-utility" data-action="memory-clear">MC</button>
+            <button class="key key-utility" data-action="memory-recall">MR</button>
+            <button class="key key-utility" data-action="memory-add">M+</button>
+            <button class="key key-utility" data-action="memory-subtract">M−</button>
+            <button class="key key-utility" data-insert=",">,</button>
+          </div>
+          <div class="key-grid">
+            <button class="key key-function" data-insert="sin(">sin</button>
+            <button class="key key-function" data-insert="cos(">cos</button>
+            <button class="key key-function" data-insert="tan(">tan</button>
+            <button class="key key-function" data-insert="log(">log</button>
+            <button class="key key-function" data-insert="ln(">ln</button>
+            <button class="key key-function" data-insert="(">(</button>
+            <button class="key key-function" data-insert=")">)</button>
+            <button class="key key-function" data-insert="^">xʸ</button>
+            <button class="key key-function" data-insert="sqrt(">√</button>
+            <button class="key key-function" data-insert="cbrt(">∛</button>
+            <button class="key key-function" data-insert="!">x!</button>
+            <button class="key key-function" data-insert="abs(">abs</button>
+            <button class="key key-function" data-insert="pi">π</button>
+            <button class="key key-function" data-insert="e">e</button>
+            <button class="key key-function" data-insert="Ans">Ans</button>
+            <button class="key key-function" data-insert="^2">x²</button>
+            <button class="key key-function" data-insert="^3">x³</button>
+            <button class="key key-function" data-insert="10^(">10ˣ</button>
+            <button class="key key-function" data-insert="exp(">eˣ</button>
+            <button class="key key-function" data-insert="1/(">1/x</button>
+            <button class="key key-function" data-insert="sinh(">sinh</button>
+            <button class="key key-function" data-insert="cosh(">cosh</button>
+            <button class="key key-function" data-insert="tanh(">tanh</button>
+            <button class="key key-function" data-insert="mod">mod</button>
+            <button class="key key-function" data-insert="nCr(">nCr</button>
+            <button class="key key-function" data-insert="nPr(">nPr</button>
+            <button class="key key-function" data-insert="%">%</button>
+            <button class="key key-function" data-action="sign">+/−</button>
+            <button class="key key-delete" data-action="delete">DEL</button>
+            <button class="key key-clear" data-action="clear">AC</button>
+            <button class="key key-number" data-insert="7">7</button>
+            <button class="key key-number" data-insert="8">8</button>
+            <button class="key key-number" data-insert="9">9</button>
+            <button class="key key-operator" data-insert="÷">÷</button>
+            <button class="key key-number" data-insert="4">4</button>
+            <button class="key key-number" data-insert="5">5</button>
+            <button class="key key-number" data-insert="6">6</button>
+            <button class="key key-operator" data-insert="×">×</button>
+            <button class="key key-number" data-insert="1">1</button>
+            <button class="key key-number" data-insert="2">2</button>
+            <button class="key key-number" data-insert="3">3</button>
+            <button class="key key-operator" data-insert="−">−</button>
+            <button class="key key-number" data-insert="0">0</button>
+            <button class="key key-number" data-insert=".">.</button>
+            <button class="key key-operator" data-insert="+">+</button>
+            <button class="key key-equals" data-action="equals">=</button>
+          </div>
+        </div>
+        <div class="device-footer">
+          <button id="soundToggle" class="sound-toggle" aria-pressed="false"><span>♫</span> SOUND <b>ON</b></button>
+          <button id="historyToggle" class="footer-link">HISTORY <span id="historyCount">00</span></button>
+          <button id="advancedToggle" class="footer-link advanced-link">ADVANCED <span>↗</span></button>
+        </div>
+      </div>
+      <div id="historyPanel" class="side-panel history-panel" aria-hidden="true">
+        <div class="panel-heading"><div><span class="panel-kicker">SESSION LOG</span><h2>History</h2></div><button class="panel-close" data-close-panel aria-label="Close history">×</button></div>
+        <div id="historyList" class="history-list"><p class="empty-state">Your calculations will appear here.</p></div>
+        <button id="clearHistory" class="outline-button">CLEAR HISTORY</button>
+      </div>
+      <div id="advancedPanel" class="side-panel advanced-panel" aria-hidden="true">
+        <div class="panel-heading"><div><span class="panel-kicker">AXIOM EXTENSIONS</span><h2>Advanced tools</h2></div><button class="panel-close" data-close-panel aria-label="Close advanced tools">×</button></div>
+        <label class="tool-picker">MATHEMATICAL DOMAIN
+          <select id="toolSelect">
+            <option value="complex">Complex numbers</option>
+            <option value="matrix">Matrix operations</option>
+            <option value="vector">4D vectors</option>
+            <option value="stats">Statistics</option>
+            <option value="solver">Equation solver</option>
+          </select>
+        </label>
+        <form id="toolForm" class="tool-form"></form>
+        <div id="toolResult" class="tool-result" aria-live="polite">Select a domain to begin.</div>
+      </div>
+      <div class="workspace-note"><span class="note-icon">⌘</span> <span>TIP: USE YOUR KEYBOARD TO CALCULATE</span><span class="note-divider"></span><kbd>ENTER</kbd> EVALUATE <kbd>ESC</kbd> CLEAR</div>
+    </section>
+  </main>
+  <script src="calculator.js"></script>
+</body>
+</html>
