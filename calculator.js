@@ -521,7 +521,64 @@
     event.currentTarget.setAttribute("aria-pressed", String(soundMuted));
     event.currentTarget.querySelector("b").textContent = soundMuted ? "OFF" : "ON";
   });
-  $("#themeToggle").addEventListener("click", () => document.body.classList.toggle("theme-light"));
+  const themeToggle = $("#themeToggle");
+  const themeMenu = $("#themeMenu");
+  const themeOptions = [...document.querySelectorAll("[data-theme-option]")];
+  const availableThemes = new Set(themeOptions.map((option) => option.dataset.themeOption));
+  let themeAnimationTimer;
+
+  function closeThemeMenu() {
+    themeMenu.hidden = true;
+    themeToggle.setAttribute("aria-expanded", "false");
+  }
+
+  function applyTheme(theme, animate) {
+    if (!availableThemes.has(theme)) return;
+    const changed = document.body.dataset.theme !== theme;
+    document.body.dataset.theme = theme;
+    themeOptions.forEach((option) => {
+      const selected = option.dataset.themeOption === theme;
+      option.setAttribute("aria-checked", String(selected));
+      option.tabIndex = selected ? 0 : -1;
+    });
+    if (animate && changed) {
+      document.body.classList.remove("theme-changing");
+      window.clearTimeout(themeAnimationTimer);
+      void document.body.offsetWidth;
+      document.body.classList.add("theme-changing");
+      themeAnimationTimer = window.setTimeout(() => document.body.classList.remove("theme-changing"), 760);
+    }
+    if (changed) {
+      try {
+        localStorage.setItem("agniv-calculator-theme", theme);
+      } catch (error) {
+        messageView.textContent = "THEME CHANGED · STORAGE UNAVAILABLE";
+      }
+    }
+  }
+
+  try {
+    const savedTheme = localStorage.getItem("agniv-calculator-theme");
+    if (savedTheme && availableThemes.has(savedTheme)) document.body.dataset.theme = savedTheme;
+  } catch (error) {
+    messageView.textContent = "THEME STORAGE UNAVAILABLE";
+  }
+  applyTheme(document.body.dataset.theme || "midnight", false);
+
+  themeToggle.addEventListener("click", () => {
+    const opening = themeMenu.hidden;
+    themeMenu.hidden = !opening;
+    themeToggle.setAttribute("aria-expanded", String(opening));
+    if (opening) themeMenu.querySelector('[aria-checked="true"]').focus();
+  });
+  themeOptions.forEach((option) => option.addEventListener("click", () => {
+    applyTheme(option.dataset.themeOption, true);
+    closeThemeMenu();
+    themeToggle.focus();
+  }));
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".theme-control")) closeThemeMenu();
+  });
   $("#historyToggle").addEventListener("click", () => {
     $("#advancedPanel").classList.remove("open");
     $("#historyPanel").classList.toggle("open");
@@ -540,6 +597,7 @@
 
   document.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.target.matches("input, select, textarea")) return;
+    if (event.key === "Escape" && !themeMenu.hidden) { closeThemeMenu(); themeToggle.focus(); return; }
     if (event.key === "Enter" || event.key === "=") { event.preventDefault(); calculate(); }
     else if (event.key === "Escape") { expression = ""; resultView.textContent = "0"; messageView.textContent = "CLEARED"; updateDisplay(); }
     else if (event.key === "Backspace") { expression = expression.slice(0, -1); updateDisplay(); }
